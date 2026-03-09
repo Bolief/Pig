@@ -1,0 +1,78 @@
+﻿@model Pig.Models.PigGame
+
+@{
+    ViewData["Title"] = "Pig Game";
+}
+
+<div class="container mt-4">
+    <div class="bg-dark text-white text-center p-4 mb-4">
+        <h1>Let's Play PIG!</h1>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <p>Player 1: @Model.Player1Score</p>
+                        <p>Player 2: @Model.Player2Score</p>
+                    </div>
+
+                    <form asp-action="NewGame" method="post">
+                        <button class="btn btn-outline-dark">New Game</button>
+                    </form>
+                </div>
+
+                <hr />
+
+                <p><strong>Player @Model.CurrentPlayer's turn</strong></p>
+
+                <div class="d-flex align-items-center gap-3">
+                    <form asp-action="Roll" method="post" class="me-2">
+                        <button class="btn btn-secondary"
+                                @(Model.GameOver ? "disabled" : "")>
+                            Roll
+                        </button>
+                    </form>
+
+                    <form asp-action="Hold" method="post" class="me-4">
+                        <button class="btn btn-outline-secondary"
+                                @(Model.GameOver ? "disabled" : "")>
+                            Hold
+                        </button>
+                    </form>
+
+                    <span class="me-3">Die: @Model.Die</span>
+                    <span>Total: @Model.TurnTotal</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <p>First player to 20 wins.</p>
+                </div>
+                <div class="card-body border-top">
+                    <p>Players take turns rolling the die.</p>
+                </div>
+                <div class="card-body border-top">
+                    <p>Turn ends when player rolls a 1 or chooses to hold.</p>
+                </div>
+                <div class="card-body border-top">
+                    <p>If player rolls a 1, they lose all points earned during that turn.</p>
+                </div>
+                <div class="card-body border-top">
+                    <p>If player holds, points earned during that turn are added to their total.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.GameOver)
+    {
+        <div class="bg-primary text-white text-center p-4 mt-5">
+            <h2>@Model.Winner wins!</h2>
+        </div>
+    }
+</div>
